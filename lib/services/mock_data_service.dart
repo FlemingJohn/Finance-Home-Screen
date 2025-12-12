@@ -14,9 +14,9 @@ class MockDataService {
   static User getUserInfo() {
     return User(
       id: '1',
-      name: 'Mark Johnson',
-      email: 'mark.johnson@example.com',
-      profileImage: 'MJ',
+      name: 'Fleming John',
+      email: 'fleming.john@example.com',
+      profileImage: 'FJ',
       accountNumber: '9992',
       totalBalance: 54575.00,
       weeklyGrowth: 3.2,
@@ -539,5 +539,120 @@ class MockDataService {
         },
       ],
     };
+  }
+
+  /// Get featured offers for carousel
+  static List<Map<String, dynamic>> getFeaturedOffers() {
+    return [
+      {
+        'title': 'Premium Credit Card',
+        'description': 'Get 5% cashback on all purchases. Limited time offer!',
+        'icon': Icons.credit_card,
+        'actionText': 'Apply Now',
+      },
+      {
+        'title': 'Investment Opportunity',
+        'description':
+            'Start investing with as low as \$100. Grow your wealth today.',
+        'icon': Icons.trending_up,
+        'actionText': 'Learn More',
+      },
+      {
+        'title': 'Save on Bills',
+        'description': 'Set up auto-pay and save 10% on your monthly bills.',
+        'icon': Icons.savings_outlined,
+        'actionText': 'Enable Auto-Pay',
+      },
+      {
+        'title': 'Financial Tip',
+        'description':
+            'Track your spending to reach your savings goals faster.',
+        'icon': Icons.lightbulb_outline,
+        'actionText': 'View Tips',
+      },
+      {
+        'title': 'Cashback Rewards',
+        'description': 'Earn up to \$500 cashback on your next purchase.',
+        'icon': Icons.card_giftcard,
+        'actionText': 'Claim Reward',
+      },
+    ];
+  }
+
+  /// Get multiple credit cards for carousel
+  static List<Map<String, dynamic>> getMultipleCreditCards() {
+    return [
+      {
+        'cardNumber': '4532123456789012',
+        'cardHolder': 'MARK JOHNSON',
+        'expiryDate': '12/25',
+        'balance': 12450.00,
+        'cardType': 'Visa',
+      },
+      {
+        'cardNumber': '5425233430109903',
+        'cardHolder': 'MARK JOHNSON',
+        'expiryDate': '08/26',
+        'balance': 8320.50,
+        'cardType': 'Mastercard',
+      },
+      {
+        'cardNumber': '378282246310005',
+        'cardHolder': 'MARK JOHNSON',
+        'expiryDate': '03/27',
+        'balance': 15680.75,
+        'cardType': 'Amex',
+      },
+      {
+        'cardNumber': '6011111111111117',
+        'cardHolder': 'MARK JOHNSON',
+        'expiryDate': '11/25',
+        'balance': 5240.20,
+        'cardType': 'Discover',
+      },
+    ];
+  }
+
+  /// Get personalized insights for carousel
+  static List<Map<String, dynamic>> getPersonalizedInsights() {
+    return [
+      {
+        'title': 'Great Savings!',
+        'description': 'You saved 15% more this month compared to last month.',
+        'icon': Icons.emoji_events_outlined,
+        'type': 'success',
+        'color': AppColors.accentGreen,
+      },
+      {
+        'title': 'Coffee Spending Alert',
+        'description':
+            'Your coffee spending is up 20%. Consider brewing at home.',
+        'icon': Icons.warning_outlined,
+        'type': 'warning',
+        'color': AppColors.warning,
+      },
+      {
+        'title': 'Investment Tip',
+        'description':
+            'You have \$2,500 surplus. Consider investing for better returns.',
+        'icon': Icons.lightbulb_outline,
+        'type': 'tip',
+        'color': AppColors.accentYellow,
+      },
+      {
+        'title': 'Budget Update',
+        'description': 'You\'re on track to meet your monthly budget goals.',
+        'icon': Icons.check_circle_outline,
+        'type': 'success',
+        'color': AppColors.accentGreen,
+      },
+      {
+        'title': 'Subscription Review',
+        'description': 'You have 5 active subscriptions totaling \$89/month.',
+        'icon': Icons.info_outline,
+        'type': 'info',
+        'color': AppColors.accentBlue,
+      },
+    ];
   }
 }

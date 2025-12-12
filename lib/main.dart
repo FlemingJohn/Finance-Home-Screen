@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart' as material;
 import 'package:flutter/services.dart';
 import 'package:shadcn_flutter/shadcn_flutter.dart';
+import 'package:provider/provider.dart';
 import 'config/theme/app_theme.dart';
 import 'config/theme/colors.dart';
+import 'providers/theme_provider.dart';
 import 'screens/home_screen.dart';
 import 'screens/analytics_screen.dart';
 import 'screens/cards_screen.dart';
@@ -20,7 +22,12 @@ void main() {
     ),
   );
 
-  runApp(const MyApp());
+  runApp(
+    ChangeNotifierProvider(
+      create: (_) => ThemeProvider(),
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -28,11 +35,15 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ShadcnApp(
-      title: 'Finance Dashboard',
-      theme: AppTheme.shadTheme,
-      debugShowCheckedModeBanner: false,
-      home: const MainScreen(),
+    return Consumer<ThemeProvider>(
+      builder: (context, themeProvider, child) {
+        return ShadcnApp(
+          title: 'Finance Dashboard',
+          theme: AppTheme.getShadTheme(themeProvider.isDarkMode),
+          debugShowCheckedModeBanner: false,
+          home: const MainScreen(),
+        );
+      },
     );
   }
 }
@@ -62,8 +73,13 @@ class _MainScreenState extends State<MainScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final themeProvider = context.watch<ThemeProvider>();
+    final backgroundColor = themeProvider.isDarkMode
+        ? AppColors.primaryBackground
+        : AppColorsLight.primaryBackground;
+
     return material.Scaffold(
-      backgroundColor: AppColors.primaryBackground,
+      backgroundColor: backgroundColor,
       body: Stack(
         children: [
           // Main content

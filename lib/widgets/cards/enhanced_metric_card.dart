@@ -220,30 +220,35 @@ class _EnhancedMetricCardState extends State<EnhancedMetricCard>
   }
 
   Widget _buildComparisonBadge(Color accentColor) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
-        color: accentColor.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            widget.isPositive ? Icons.arrow_upward : Icons.arrow_downward,
-            size: 10,
-            color: accentColor,
-          ),
-          const SizedBox(width: 2),
-          Text(
-            widget.comparisonText!,
-            style: AppTypography.caption.copyWith(
+    return Flexible(
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        decoration: BoxDecoration(
+          color: accentColor.withValues(alpha: 0.1),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              widget.isPositive ? Icons.arrow_upward : Icons.arrow_downward,
+              size: 10,
               color: accentColor,
-              fontSize: 9,
-              fontWeight: FontWeight.w600,
             ),
-          ),
-        ],
+            const SizedBox(width: 2),
+            Flexible(
+              child: Text(
+                widget.comparisonText!,
+                style: AppTypography.caption.copyWith(
+                  color: accentColor,
+                  fontSize: 9,
+                  fontWeight: FontWeight.w600,
+                ),
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

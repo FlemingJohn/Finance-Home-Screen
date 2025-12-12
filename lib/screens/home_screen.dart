@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../config/theme/colors.dart';
 import '../config/constants.dart';
+import '../providers/theme_provider.dart';
 import '../widgets/common/custom_app_bar.dart';
 import '../widgets/common/section_header.dart';
 import '../widgets/common/stat_card.dart';
-import '../widgets/cards/balance_card.dart';
+import '../widgets/common/dashboard_search_bar.dart';
 import '../widgets/cards/financial_health_card.dart';
 import '../widgets/cards/enhanced_quick_actions_card.dart';
 import '../widgets/cards/credit_score_card.dart';
@@ -16,6 +18,10 @@ import '../widgets/cards/activity_feed_card.dart';
 import '../widgets/charts/bar_chart_widget.dart';
 import '../widgets/transactions/transaction_list.dart';
 import '../services/mock_data_service.dart';
+import '../widgets/carousels/featured_offers_carousel.dart';
+import '../widgets/carousels/credit_cards_carousel.dart';
+import '../widgets/carousels/insights_carousel.dart';
+import '../widgets/cards/welcome_message_card.dart';
 
 /// Home screen - Main dashboard with comprehensive finance feed
 class HomeScreen extends StatelessWidget {
@@ -23,10 +29,14 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = context.watch<ThemeProvider>().isDarkMode;
+    final backgroundColor = isDark
+        ? AppColors.primaryBackground
+        : AppColorsLight.primaryBackground;
+
     final user = MockDataService.getUserInfo();
     final transactions = MockDataService.getTransactions();
     final weeklyStats = MockDataService.getWeeklyStats();
-    final balanceTrend = MockDataService.getBalanceTrend();
     final metrics = MockDataService.getMetrics();
     final healthData = MockDataService.getFinancialHealth();
 
@@ -37,6 +47,11 @@ class HomeScreen extends StatelessWidget {
     final spendingCategories = MockDataService.getSpendingCategories();
     final goalsData = MockDataService.getFinancialGoals();
     final activityData = MockDataService.getActivityFeed();
+
+    // Carousel data
+    final featuredOffers = MockDataService.getFeaturedOffers();
+    final creditCards = MockDataService.getMultipleCreditCards();
+    final insights = MockDataService.getPersonalizedInsights();
 
     // Convert spending categories
     final spendingCategoryList = spendingCategories.map((cat) {
@@ -104,29 +119,111 @@ class HomeScreen extends StatelessWidget {
     }).toList();
 
     return Scaffold(
-      backgroundColor: AppColors.primaryBackground,
+      backgroundColor: backgroundColor,
       appBar: CustomAppBar(
         title: 'Dashboard',
         subtitle: 'Welcome back, ${user.name.split(' ')[0]}',
         userInitials: user.profileImage,
-        onNotificationTap: () {},
+        onNotificationTap: () {
+          // TODO: Show notifications
+        },
+        onSearchTap: () {
+          // TODO: Implement search functionality
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: const Text('Search feature coming soon!'),
+              behavior: SnackBarBehavior.floating,
+              backgroundColor: isDark
+                  ? AppColors.cardBackground
+                  : AppColorsLight.cardBackground,
+              duration: const Duration(seconds: 2),
+            ),
+          );
+        },
+        onProfileTap: () {
+          // TODO: Navigate to profile
+        },
       ),
       body: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Balance Card
-            BalanceCard(
-              balance: user.totalBalance,
-              growthPercentage: user.weeklyGrowth,
-              trendData: balanceTrend,
+            // Welcome Hero Header
+            WelcomeHeroHeader(userName: user.name),
+
+            // Search Bar
+            DashboardSearchBar(
+              onTap: () {
+                // TODO: Navigate to search screen
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: const Text('Search functionality coming soon!'),
+                    behavior: SnackBarBehavior.floating,
+                    backgroundColor: isDark
+                        ? AppColors.cardBackground
+                        : AppColorsLight.cardBackground,
+                    duration: const Duration(seconds: 2),
+                  ),
+                );
+              },
+            ),
+
+            // Featured Offers Carousel
+            FeaturedOffersCarousel(
+              offers: featuredOffers.map((offer) {
+                return FeaturedOffer(
+                  title: offer['title'],
+                  description: offer['description'],
+                  icon: offer['icon'],
+                  gradient: _getOfferGradient(
+                    context,
+                    featuredOffers.indexOf(offer),
+                  ),
+                  actionText: offer['actionText'],
+                  onTap: () {},
+                );
+              }).toList(),
+            ),
+
+            const SizedBox(height: AppConstants.spaceL),
+
+            // Credit Cards Carousel
+            CreditCardsCarousel(
+              cards: creditCards.map((card) {
+                return CreditCardData(
+                  cardNumber: card['cardNumber'],
+                  cardHolder: card['cardHolder'],
+                  expiryDate: card['expiryDate'],
+                  balance: card['balance'],
+                  cardType: card['cardType'],
+                  gradient: _getCardGradient(
+                    context,
+                    creditCards.indexOf(card),
+                  ),
+                );
+              }).toList(),
             ),
 
             const SizedBox(height: AppConstants.spaceL),
 
             // Enhanced Quick Actions (Finance-specific)
             const EnhancedQuickActionsCard(),
+
+            const SizedBox(height: AppConstants.spaceL),
+
+            // Insights Carousel
+            InsightsCarousel(
+              insights: insights.map((insight) {
+                return InsightData(
+                  title: insight['title'],
+                  description: insight['description'],
+                  icon: insight['icon'],
+                  color: insight['color'],
+                  type: _getInsightType(insight['type']),
+                );
+              }).toList(),
+            ),
 
             const SizedBox(height: AppConstants.spaceL),
 
@@ -253,5 +350,61 @@ class HomeScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  // Helper method to get gradient for offers
+  Gradient _getOfferGradient(BuildContext context, int index) {
+    final isDark = context.read<ThemeProvider>().isDarkMode;
+    final gradients = isDark
+        ? [
+            AppColors.offerGradient1,
+            AppColors.offerGradient2,
+            AppColors.offerGradient3,
+            AppColors.purpleGradient,
+            AppColors.accentGradient,
+          ]
+        : [
+            AppColorsLight.offerGradient1,
+            AppColorsLight.offerGradient2,
+            AppColorsLight.offerGradient3,
+            AppColorsLight.purpleGradient,
+            AppColorsLight.accentGradient,
+          ];
+    return gradients[index % gradients.length];
+  }
+
+  // Helper method to get gradient for credit cards
+  Gradient _getCardGradient(BuildContext context, int index) {
+    final isDark = context.read<ThemeProvider>().isDarkMode;
+    final gradients = isDark
+        ? [
+            AppColors.cardGradient1,
+            AppColors.cardGradient2,
+            AppColors.cardGradient3,
+            AppColors.cardGradient4,
+          ]
+        : [
+            AppColorsLight.cardGradient1,
+            AppColorsLight.cardGradient2,
+            AppColorsLight.cardGradient3,
+            AppColorsLight.cardGradient4,
+          ];
+    return gradients[index % gradients.length];
+  }
+
+  // Helper method to get insight type
+  InsightType _getInsightType(String type) {
+    switch (type) {
+      case 'success':
+        return InsightType.success;
+      case 'warning':
+        return InsightType.warning;
+      case 'info':
+        return InsightType.info;
+      case 'tip':
+        return InsightType.tip;
+      default:
+        return InsightType.info;
+    }
   }
 }

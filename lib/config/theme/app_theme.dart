@@ -124,4 +124,156 @@ class AppTheme {
       radius: AppConstants.radiusM,
     );
   }
+
+  /// Light theme configuration
+  static material.ThemeData get lightTheme {
+    final colorScheme = material.ColorScheme.light(
+      primary: AppColorsLight.accentGreen,
+      secondary: AppColorsLight.accentYellow,
+      surface: AppColorsLight.cardBackground,
+      error: AppColorsLight.error,
+      onPrimary: material.Colors.white,
+      onSecondary: AppColorsLight.primaryBackground,
+      onSurface: AppColorsLight.textPrimary,
+      onError: material.Colors.white,
+    );
+
+    return material.ThemeData(
+      useMaterial3: true,
+      colorScheme: colorScheme,
+      scaffoldBackgroundColor: AppColorsLight.primaryBackground,
+      fontFamily: AppTypography.fontFamily,
+
+      // Card Theme
+      cardTheme: material.CardThemeData(
+        color: AppColorsLight.cardBackground,
+        elevation: AppConstants.cardElevation,
+        shape: material.RoundedRectangleBorder(
+          borderRadius: material.BorderRadius.circular(AppConstants.radiusM),
+          side: material.BorderSide(
+            color: AppColorsLight.borderColor,
+            width: AppConstants.cardBorderWidth,
+          ),
+        ),
+      ),
+
+      // AppBar Theme
+      appBarTheme: material.AppBarTheme(
+        backgroundColor: material.Colors.transparent,
+        elevation: 0,
+        centerTitle: false,
+        titleTextStyle: AppTypography.h2.copyWith(
+          color: AppColorsLight.textPrimary,
+        ),
+        iconTheme: material.IconThemeData(
+          color: AppColorsLight.textPrimary,
+          size: AppConstants.iconM,
+        ),
+      ),
+
+      // Text Theme
+      textTheme: material.TextTheme(
+        displayLarge: AppTypography.display1.copyWith(
+          color: AppColorsLight.textPrimary,
+        ),
+        displayMedium: AppTypography.display2.copyWith(
+          color: AppColorsLight.textPrimary,
+        ),
+        displaySmall: AppTypography.display3.copyWith(
+          color: AppColorsLight.textPrimary,
+        ),
+        headlineLarge: AppTypography.h1.copyWith(
+          color: AppColorsLight.textPrimary,
+        ),
+        headlineMedium: AppTypography.h2.copyWith(
+          color: AppColorsLight.textPrimary,
+        ),
+        headlineSmall: AppTypography.h3.copyWith(
+          color: AppColorsLight.textPrimary,
+        ),
+        titleLarge: AppTypography.h4.copyWith(
+          color: AppColorsLight.textPrimary,
+        ),
+        bodyLarge: AppTypography.bodyLarge.copyWith(
+          color: AppColorsLight.textPrimary,
+        ),
+        bodyMedium: AppTypography.bodyMedium.copyWith(
+          color: AppColorsLight.textPrimary,
+        ),
+        bodySmall: AppTypography.bodySmall.copyWith(
+          color: AppColorsLight.textSecondary,
+        ),
+        labelLarge: AppTypography.button.copyWith(
+          color: AppColorsLight.textPrimary,
+        ),
+        labelMedium: AppTypography.caption.copyWith(
+          color: AppColorsLight.textSecondary,
+        ),
+        labelSmall: AppTypography.label.copyWith(
+          color: AppColorsLight.textSecondary,
+        ),
+      ),
+
+      // Icon Theme
+      iconTheme: material.IconThemeData(
+        color: AppColorsLight.textPrimary,
+        size: AppConstants.iconM,
+      ),
+
+      // Divider Theme
+      dividerTheme: material.DividerThemeData(
+        color: AppColorsLight.borderColor,
+        thickness: 1,
+        space: AppConstants.spaceM,
+      ),
+    );
+  }
+
+  /// Get shadcn theme based on dark mode
+  static ThemeData getShadTheme(bool isDarkMode) {
+    if (isDarkMode) {
+      return shadTheme;
+    }
+
+    return ThemeData(
+      colorScheme: ColorScheme(
+        brightness: Brightness.light,
+        primary: AppColorsLight.accentGreen,
+        primaryForeground: material.Colors.white,
+        secondary: AppColorsLight.accentYellow,
+        secondaryForeground: AppColorsLight.primaryBackground,
+        destructive: AppColorsLight.error,
+        destructiveForeground: material.Colors.white,
+        muted: AppColorsLight.surfaceBackground,
+        mutedForeground: AppColorsLight.textSecondary,
+        accent: AppColorsLight.accentPurple,
+        accentForeground: material.Colors.white,
+        popover: AppColorsLight.cardBackground,
+        popoverForeground: AppColorsLight.textPrimary,
+        card: AppColorsLight.cardBackground,
+        cardForeground: AppColorsLight.textPrimary,
+        border: AppColorsLight.borderColor,
+        input: AppColorsLight.borderColorLight,
+        ring: AppColorsLight.accentGreen,
+        background: AppColorsLight.primaryBackground,
+        foreground: AppColorsLight.textPrimary,
+        // Chart colors
+        chart1: AppColorsLight.accentGreen,
+        chart2: AppColorsLight.accentYellow,
+        chart3: AppColorsLight.accentPurple,
+        chart4: AppColorsLight.accentBlue,
+        chart5: AppColorsLight.accentPink,
+        // Sidebar colors
+        sidebar: AppColorsLight.cardBackground,
+        sidebarForeground: AppColorsLight.textPrimary,
+        sidebarPrimary: AppColorsLight.accentGreen,
+        sidebarPrimaryForeground: material.Colors.white,
+        sidebarAccent: AppColorsLight.accentPurple,
+        sidebarAccentForeground: material.Colors.white,
+        sidebarBorder: AppColorsLight.borderColor,
+        sidebarRing: AppColorsLight.accentGreen,
+      ),
+      radius: AppConstants.radiusM,
+    );
+  }
 }

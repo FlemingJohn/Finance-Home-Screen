@@ -1,17 +1,20 @@
 # Finance Dashboard
 
-A modern, feature-rich Flutter finance dashboard application with stunning UI/UX, interactive carousels, and dark/light theme support.
+A modern, feature-rich Flutter finance dashboard application with stunning UI/UX, interactive carousels, dark/light theme switching, and comprehensive financial management tools.
 
 ## ✨ Features
 
 ### 🎨 **Beautiful UI/UX**
-- Modern dark and light themes with smooth transitions
-- Glassmorphism effects and vibrant gradients
-- Responsive design optimized for mobile devices
-- Floating navigation bar with smooth animations
+- **Modern dark and light themes** with smooth transitions
+- **Glassmorphism effects** and vibrant gradients
+- **Responsive design** optimized for mobile devices
+- **Floating navigation bar** with smooth animations
+- **Enhanced app bar** with professional styling and search functionality
 
-### 📊 **Comprehensive Financial Overview**
-- **Interactive Carousels**
+### 🏠 **Home Screen**
+- **Welcome Hero Header** - Integrated time-based greeting with personalized message
+- **Smart Search Bar** - Quick search with filter options
+- **Interactive Carousels**:
   - Featured offers and promotions carousel with auto-play
   - Swipeable credit cards carousel with 3D design
   - Personalized financial insights and tips carousel
@@ -22,7 +25,7 @@ A modern, feature-rich Flutter finance dashboard application with stunning UI/UX
 - **Spending Insights** - Categorized spending breakdown with visual charts
 - **Financial Goals** - Track progress towards savings and investment goals
 
-### 📈 **Analytics & Visualization**
+### 📊 **Analytics & Visualization**
 - Interactive bar charts for weekly statistics
 - Line charts with area fills for revenue trends
 - Circular progress indicators for goals
@@ -40,12 +43,30 @@ A modern, feature-rich Flutter finance dashboard application with stunning UI/UX
 - Category-based filtering
 - Search functionality
 - Transaction details with icons and categories
+- Overflow-safe layout for all screen sizes
 
 ### 🌓 **Theme Switching**
 - Toggle between dark and light modes
 - Persistent theme preference
 - Smooth animated transitions
 - Theme-aware colors across all components
+- Animated theme toggle button in app bar
+
+### 🎯 **Enhanced App Bar**
+- **Dashboard icon** with gradient background
+- **Improved title section** with bold typography
+- **Search button** with card-style background
+- **Notification badge** with red dot indicator
+- **Theme toggle** with sun/moon animation
+- **Profile avatar** with gradient border and online status indicator
+- **Better icon spacing** with card backgrounds and borders
+
+### 👋 **Welcome Experience**
+- **Time-based greeting** (Good Morning/Afternoon/Evening/Night)
+- **Large personalized name display**
+- **Daily motivational messages** about finances
+- **Gradient icon** showing time of day
+- **Seamless integration** with screen background
 
 ## 🚀 Getting Started
 
@@ -120,7 +141,7 @@ lib/
 │   │   ├── credit_cards_carousel.dart
 │   │   └── insights_carousel.dart
 │   ├── cards/
-│   │   ├── balance_card.dart
+│   │   ├── welcome_message_card.dart  # Welcome hero header
 │   │   ├── financial_health_card.dart
 │   │   ├── credit_score_card.dart
 │   │   ├── investment_portfolio_card.dart
@@ -135,6 +156,7 @@ lib/
 │   ├── common/
 │   │   ├── custom_app_bar.dart
 │   │   ├── theme_toggle_button.dart
+│   │   ├── dashboard_search_bar.dart
 │   │   └── carousel_dot_indicator.dart
 │   └── navigation/
 │       └── bottom_nav_bar.dart
@@ -154,6 +176,26 @@ lib/
 - **SharedPreferences** for theme persistence
 - **Animated toggle button** with sun/moon icons
 - **Dynamic color system** that adapts all components
+
+### Welcome Hero Header
+- **Time-based greeting** with appropriate icons
+- **Large typography** for strong visual impact
+- **No card background** - seamlessly integrated
+- **Motivational messages** that change daily
+- **Gradient divider** for visual separation
+
+### Search Bar
+- **Modern card-style design** with shadows
+- **Filter button** with accent color
+- **Theme-aware** styling
+- **Positioned below** welcome header
+
+### Enhanced App Bar
+- **70px height** for better presence
+- **Dashboard icon** with gradient
+- **Card backgrounds** for all action buttons
+- **Notification badge** indicator
+- **Profile avatar** with gradient border and status dot
 
 ### Financial Components
 - **Real-time data updates** with mock service
@@ -186,6 +228,13 @@ lib/
 - Light theme: `AppColorsLight` class
 - Both classes have matching properties for seamless switching
 
+## 🐛 Bug Fixes
+
+### Overflow Issues
+- Fixed transaction item layout overflow by wrapping date text in `Flexible` widget
+- Added `TextOverflow.ellipsis` for graceful text truncation
+- Ensured responsive layout on all screen sizes
+
 ## 📱 Screenshots
 
 *Add screenshots of your app here*
@@ -200,13 +249,14 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ## 👨‍💻 Author
 
-**Your Name**
+**Fleming John**
 - GitHub: [@yourusername](https://github.com/yourusername)
 
 ## 🙏 Acknowledgments
 
 - [shadcn_flutter](https://pub.dev/packages/shadcn_flutter) for beautiful UI components
 - [fl_chart](https://pub.dev/packages/fl_chart) for chart implementations
+- [provider](https://pub.dev/packages/provider) for state management
 - Flutter community for amazing packages and support
 
 ---
