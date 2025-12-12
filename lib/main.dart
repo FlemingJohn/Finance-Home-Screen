@@ -64,10 +64,22 @@ class _MainScreenState extends State<MainScreen> {
   Widget build(BuildContext context) {
     return material.Scaffold(
       backgroundColor: AppColors.primaryBackground,
-      body: material.IndexedStack(index: _currentIndex, children: _screens),
-      bottomNavigationBar: BottomNavBar(
-        currentIndex: _currentIndex,
-        onTap: _onTabTapped,
+      body: Stack(
+        children: [
+          // Main content
+          material.IndexedStack(index: _currentIndex, children: _screens),
+
+          // Floating navigation bar
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: BottomNavBar(
+              currentIndex: _currentIndex,
+              onTap: _onTabTapped,
+            ),
+          ),
+        ],
       ),
     );
   }

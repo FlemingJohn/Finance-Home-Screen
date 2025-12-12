@@ -3,7 +3,7 @@ import '../../config/theme/colors.dart';
 import '../../config/theme/typography.dart';
 import '../../config/constants.dart';
 
-/// Bottom navigation bar widget
+/// Floating bottom navigation bar widget
 class BottomNavBar extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
@@ -16,17 +16,38 @@ class BottomNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.cardBackground,
-        border: Border(top: BorderSide(color: AppColors.borderColor, width: 1)),
+    return Padding(
+      padding: const EdgeInsets.only(
+        left: AppConstants.spaceM,
+        right: AppConstants.spaceM,
+        bottom: AppConstants.spaceM,
       ),
-      child: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppConstants.spaceM,
-            vertical: AppConstants.spaceS,
+      child: Container(
+        height: 70,
+        decoration: BoxDecoration(
+          color: AppColors.cardBackground,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: AppColors.borderColor.withValues(alpha: 0.5),
+            width: 1,
           ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.1),
+              blurRadius: 20,
+              offset: const Offset(0, 4),
+              spreadRadius: 0,
+            ),
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.05),
+              blurRadius: 10,
+              offset: const Offset(0, 2),
+              spreadRadius: 0,
+            ),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(20),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
@@ -83,39 +104,47 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppConstants.spaceM,
-          vertical: AppConstants.spaceS,
-        ),
-        decoration: BoxDecoration(
-          color: isActive
-              ? AppColors.accentGreen.withValues(alpha: 0.1)
-              : Colors.transparent,
-          borderRadius: BorderRadius.circular(AppConstants.radiusM),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              isActive ? activeIcon : icon,
-              color: isActive ? AppColors.accentGreen : AppColors.textSecondary,
-              size: AppConstants.iconM,
-            ),
-            const SizedBox(height: AppConstants.spaceXS),
-            Text(
-              label,
-              style: AppTypography.caption.copyWith(
-                color: isActive
-                    ? AppColors.accentGreen
-                    : AppColors.textSecondary,
-                fontWeight: isActive ? FontWeight.w600 : FontWeight.normal,
+    return Expanded(
+      child: GestureDetector(
+        onTap: onTap,
+        behavior: HitTestBehavior.opaque,
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: AppConstants.spaceS),
+          decoration: BoxDecoration(
+            color: isActive
+                ? AppColors.accentGreen.withValues(alpha: 0.15)
+                : Colors.transparent,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                curve: Curves.easeInOut,
+                child: Icon(
+                  isActive ? activeIcon : icon,
+                  color: isActive
+                      ? AppColors.accentGreen
+                      : AppColors.textSecondary,
+                  size: isActive ? 26 : 24,
+                ),
               ),
-            ),
-          ],
+              const SizedBox(height: 4),
+              AnimatedDefaultTextStyle(
+                duration: const Duration(milliseconds: 200),
+                style: AppTypography.caption.copyWith(
+                  color: isActive
+                      ? AppColors.accentGreen
+                      : AppColors.textSecondary,
+                  fontWeight: isActive ? FontWeight.w600 : FontWeight.normal,
+                  fontSize: isActive ? 11 : 10,
+                ),
+                child: Text(label),
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -267,8 +267,277 @@ class MockDataService {
     ];
   }
 
+  /// Get revenue trend data for area chart (30 days)
+  static List<LineChartDataPoint> getRevenueTrend() {
+    return [
+      LineChartDataPoint(x: 0, y: 15000),
+      LineChartDataPoint(x: 1, y: 18000),
+      LineChartDataPoint(x: 2, y: 16500),
+      LineChartDataPoint(x: 3, y: 19000),
+      LineChartDataPoint(x: 4, y: 21000),
+      LineChartDataPoint(x: 5, y: 20000),
+      LineChartDataPoint(x: 6, y: 22500),
+      LineChartDataPoint(x: 7, y: 24000),
+      LineChartDataPoint(x: 8, y: 23000),
+      LineChartDataPoint(x: 9, y: 25500),
+      LineChartDataPoint(x: 10, y: 27000),
+      LineChartDataPoint(x: 11, y: 26000),
+      LineChartDataPoint(x: 12, y: 28500),
+      LineChartDataPoint(x: 13, y: 30000),
+      LineChartDataPoint(x: 14, y: 29000),
+      LineChartDataPoint(x: 15, y: 31500),
+      LineChartDataPoint(x: 16, y: 33000),
+      LineChartDataPoint(x: 17, y: 32000),
+      LineChartDataPoint(x: 18, y: 34500),
+      LineChartDataPoint(x: 19, y: 36000),
+      LineChartDataPoint(x: 20, y: 35000),
+      LineChartDataPoint(x: 21, y: 37500),
+      LineChartDataPoint(x: 22, y: 39000),
+      LineChartDataPoint(x: 23, y: 38000),
+      LineChartDataPoint(x: 24, y: 40500),
+      LineChartDataPoint(x: 25, y: 42000),
+      LineChartDataPoint(x: 26, y: 41000),
+      LineChartDataPoint(x: 27, y: 43500),
+      LineChartDataPoint(x: 28, y: 45000),
+      LineChartDataPoint(x: 29, y: 44000),
+    ];
+  }
+
+  /// Get financial health score and factors
+  static Map<String, dynamic> getFinancialHealth() {
+    return {
+      'score': 78, // Overall health score (0-100)
+      'factors': {
+        'savingsRate': 85, // Percentage of income saved
+        'debtToIncome': 65, // Lower is better, inverted for display
+        'budgetAdherence': 72, // How well user sticks to budget
+        'emergencyFund': 80, // Emergency fund adequacy
+      },
+    };
+  }
+
+  /// Get trend data for metric sparklines (7 days)
+  static Map<String, List<double>> getMetricTrendData() {
+    return {
+      'profitMargin': [55, 57, 56, 58, 59, 60, 60],
+      'salesGrowth': [20, 21, 22, 21, 23, 24, 24],
+      'earningRates': [18, 17, 16.5, 16, 16.2, 16, 16],
+      'totalRevenue': [110, 115, 118, 120, 122, 124, 125],
+    };
+  }
+
   /// Generate random color
   static Color getRandomColor() {
     return AppColors.chartColors[_random.nextInt(AppColors.chartColors.length)];
+  }
+
+  /// Get spending categories for insights
+  static List<Map<String, dynamic>> getSpendingCategories() {
+    return [
+      {
+        'name': 'Shopping',
+        'icon': Icons.shopping_bag_outlined,
+        'amount': 1245.80,
+        'percentage': 0.35,
+        'color': AppColors.accentPink,
+      },
+      {
+        'name': 'Food & Dining',
+        'icon': Icons.restaurant_outlined,
+        'amount': 892.50,
+        'percentage': 0.25,
+        'color': AppColors.accentYellow,
+      },
+      {
+        'name': 'Transport',
+        'icon': Icons.directions_car_outlined,
+        'amount': 534.20,
+        'percentage': 0.15,
+        'color': AppColors.accentBlue,
+      },
+      {
+        'name': 'Entertainment',
+        'icon': Icons.movie_outlined,
+        'amount': 445.60,
+        'percentage': 0.125,
+        'color': AppColors.accentPurple,
+      },
+      {
+        'name': 'Others',
+        'icon': Icons.more_horiz,
+        'amount': 445.60,
+        'percentage': 0.125,
+        'color': AppColors.accentGreen,
+      },
+    ];
+  }
+
+  /// Get financial goals
+  static List<Map<String, dynamic>> getFinancialGoals() {
+    final now = DateTime.now();
+    return [
+      {
+        'name': 'Emergency Fund',
+        'icon': Icons.shield_outlined,
+        'currentAmount': 8500.0,
+        'targetAmount': 15000.0,
+        'color': AppColors.accentGreen,
+        'deadline': now.add(const Duration(days: 180)),
+      },
+      {
+        'name': 'Vacation to Japan',
+        'icon': Icons.flight_outlined,
+        'currentAmount': 3200.0,
+        'targetAmount': 5000.0,
+        'color': AppColors.accentPink,
+        'deadline': now.add(const Duration(days: 120)),
+      },
+      {
+        'name': 'New Laptop',
+        'icon': Icons.laptop_mac_outlined,
+        'currentAmount': 1800.0,
+        'targetAmount': 2500.0,
+        'color': AppColors.accentBlue,
+        'deadline': now.add(const Duration(days: 60)),
+      },
+    ];
+  }
+
+  /// Get activity feed items
+  static List<Map<String, dynamic>> getActivityFeed() {
+    final now = DateTime.now();
+    return [
+      {
+        'title': 'Payment Received',
+        'description': 'Salary payment of \$5,200 has been credited',
+        'timestamp': now.subtract(const Duration(hours: 2)),
+        'type': 'transaction',
+        'icon': Icons.arrow_downward,
+        'color': AppColors.accentGreen,
+      },
+      {
+        'title': 'Goal Achievement',
+        'description': 'You\'ve reached 70% of your Emergency Fund goal!',
+        'timestamp': now.subtract(const Duration(hours: 5)),
+        'type': 'achievement',
+        'icon': Icons.emoji_events_outlined,
+        'color': AppColors.accentYellow,
+      },
+      {
+        'title': 'Budget Alert',
+        'description': 'You\'ve spent 85% of your shopping budget',
+        'timestamp': now.subtract(const Duration(days: 1)),
+        'type': 'alert',
+        'icon': Icons.warning_outlined,
+        'color': AppColors.warning,
+      },
+      {
+        'title': 'Bill Reminder',
+        'description': 'Netflix subscription due in 3 days',
+        'timestamp': now.subtract(const Duration(days: 1, hours: 5)),
+        'type': 'reminder',
+        'icon': Icons.notifications_outlined,
+        'color': AppColors.accentPurple,
+      },
+      {
+        'title': 'Large Transaction',
+        'description': 'Grocery shopping of \$156.80 detected',
+        'timestamp': now.subtract(const Duration(days: 2)),
+        'type': 'transaction',
+        'icon': Icons.receipt_long_outlined,
+        'color': AppColors.accentBlue,
+      },
+    ];
+  }
+
+  /// Get credit score data
+  static Map<String, dynamic> getCreditScore() {
+    return {
+      'score': 750,
+      'rating': 'Excellent',
+      'change': 15, // Points changed from last month
+    };
+  }
+
+  /// Get investment portfolio data
+  static Map<String, dynamic> getInvestmentPortfolio() {
+    return {
+      'totalValue': 45680.50,
+      'todayChange': 1234.75,
+      'todayChangePercent': 2.78,
+      'investments': [
+        {
+          'symbol': 'AAPL',
+          'name': 'Apple Inc.',
+          'shares': 25.0,
+          'value': 18750.00,
+          'changePercent': 3.2,
+        },
+        {
+          'symbol': 'GOOGL',
+          'name': 'Alphabet Inc.',
+          'shares': 15.0,
+          'value': 12450.50,
+          'changePercent': 1.8,
+        },
+        {
+          'symbol': 'MSFT',
+          'name': 'Microsoft Corp.',
+          'shares': 20.0,
+          'value': 14480.00,
+          'changePercent': 2.5,
+        },
+      ],
+    };
+  }
+
+  /// Get upcoming bills
+  static Map<String, dynamic> getUpcomingBills() {
+    final now = DateTime.now();
+    return {
+      'totalDue': 485.47,
+      'bills': [
+        {
+          'name': 'Netflix Subscription',
+          'amount': 15.99,
+          'dueDate': now.add(const Duration(days: 2)),
+          'icon': Icons.movie_outlined,
+          'color': AppColors.error,
+          'isRecurring': true,
+        },
+        {
+          'name': 'Electricity Bill',
+          'amount': 145.80,
+          'dueDate': now.add(const Duration(days: 5)),
+          'icon': Icons.bolt_outlined,
+          'color': AppColors.accentYellow,
+          'isRecurring': true,
+        },
+        {
+          'name': 'Internet Service',
+          'amount': 89.99,
+          'dueDate': now.add(const Duration(days: 7)),
+          'icon': Icons.wifi,
+          'color': AppColors.accentBlue,
+          'isRecurring': true,
+        },
+        {
+          'name': 'Gym Membership',
+          'amount': 49.99,
+          'dueDate': now.add(const Duration(days: 10)),
+          'icon': Icons.fitness_center,
+          'color': AppColors.accentGreen,
+          'isRecurring': true,
+        },
+        {
+          'name': 'Phone Bill',
+          'amount': 183.70,
+          'dueDate': now.add(const Duration(days: 12)),
+          'icon': Icons.phone_android,
+          'color': AppColors.accentPurple,
+          'isRecurring': true,
+        },
+      ],
+    };
   }
 }

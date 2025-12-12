@@ -5,11 +5,19 @@ import '../widgets/common/custom_app_bar.dart';
 import '../widgets/common/section_header.dart';
 import '../widgets/common/stat_card.dart';
 import '../widgets/cards/balance_card.dart';
+import '../widgets/cards/financial_health_card.dart';
+import '../widgets/cards/enhanced_quick_actions_card.dart';
+import '../widgets/cards/credit_score_card.dart';
+import '../widgets/cards/investment_portfolio_card.dart';
+import '../widgets/cards/bills_reminder_card.dart';
+import '../widgets/cards/spending_insights_card.dart';
+import '../widgets/cards/goals_card.dart';
+import '../widgets/cards/activity_feed_card.dart';
 import '../widgets/charts/bar_chart_widget.dart';
 import '../widgets/transactions/transaction_list.dart';
 import '../services/mock_data_service.dart';
 
-/// Home screen - Main dashboard
+/// Home screen - Main dashboard with comprehensive finance feed
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -20,6 +28,80 @@ class HomeScreen extends StatelessWidget {
     final weeklyStats = MockDataService.getWeeklyStats();
     final balanceTrend = MockDataService.getBalanceTrend();
     final metrics = MockDataService.getMetrics();
+    final healthData = MockDataService.getFinancialHealth();
+
+    // New finance-specific data
+    final creditScoreData = MockDataService.getCreditScore();
+    final portfolioData = MockDataService.getInvestmentPortfolio();
+    final billsData = MockDataService.getUpcomingBills();
+    final spendingCategories = MockDataService.getSpendingCategories();
+    final goalsData = MockDataService.getFinancialGoals();
+    final activityData = MockDataService.getActivityFeed();
+
+    // Convert spending categories
+    final spendingCategoryList = spendingCategories.map((cat) {
+      return SpendingCategory(
+        name: cat['name'],
+        icon: cat['icon'],
+        amount: cat['amount'],
+        percentage: cat['percentage'],
+        color: cat['color'],
+      );
+    }).toList();
+
+    final totalSpending = spendingCategories.fold<double>(
+      0,
+      (sum, cat) => sum + (cat['amount'] as double),
+    );
+
+    // Convert goals data
+    final goalsList = goalsData.map((goal) {
+      return FinancialGoal(
+        name: goal['name'],
+        icon: goal['icon'],
+        currentAmount: goal['currentAmount'],
+        targetAmount: goal['targetAmount'],
+        color: goal['color'],
+        deadline: goal['deadline'],
+      );
+    }).toList();
+
+    // Convert activity data
+    final activityList = activityData.map((activity) {
+      return ActivityItem(
+        title: activity['title'],
+        description: activity['description'],
+        timestamp: activity['timestamp'],
+        type: ActivityType.values.firstWhere(
+          (e) => e.toString().split('.').last == activity['type'],
+        ),
+        icon: activity['icon'],
+        color: activity['color'],
+      );
+    }).toList();
+
+    // Convert investment data
+    final investmentsList = (portfolioData['investments'] as List).map((inv) {
+      return Investment(
+        symbol: inv['symbol'],
+        name: inv['name'],
+        shares: inv['shares'],
+        value: inv['value'],
+        changePercent: inv['changePercent'],
+      );
+    }).toList();
+
+    // Convert bills data
+    final billsList = (billsData['bills'] as List).map((bill) {
+      return Bill(
+        name: bill['name'],
+        amount: bill['amount'],
+        dueDate: bill['dueDate'],
+        icon: bill['icon'],
+        color: bill['color'],
+        isRecurring: bill['isRecurring'],
+      );
+    }).toList();
 
     return Scaffold(
       backgroundColor: AppColors.primaryBackground,
@@ -30,6 +112,7 @@ class HomeScreen extends StatelessWidget {
         onNotificationTap: () {},
       ),
       body: SingleChildScrollView(
+        physics: const BouncingScrollPhysics(),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -39,6 +122,13 @@ class HomeScreen extends StatelessWidget {
               growthPercentage: user.weeklyGrowth,
               trendData: balanceTrend,
             ),
+
+            const SizedBox(height: AppConstants.spaceL),
+
+            // Enhanced Quick Actions (Finance-specific)
+            const EnhancedQuickActionsCard(),
+
+            const SizedBox(height: AppConstants.spaceL),
 
             // Metrics Row
             Padding(
@@ -72,6 +162,54 @@ class HomeScreen extends StatelessWidget {
 
             const SizedBox(height: AppConstants.spaceL),
 
+            // Credit Score Card
+            CreditScoreCard(
+              score: creditScoreData['score'],
+              rating: creditScoreData['rating'],
+              change: creditScoreData['change'],
+            ),
+
+            const SizedBox(height: AppConstants.spaceL),
+
+            // Investment Portfolio Card
+            InvestmentPortfolioCard(
+              totalValue: portfolioData['totalValue'],
+              todayChange: portfolioData['todayChange'],
+              todayChangePercent: portfolioData['todayChangePercent'],
+              investments: investmentsList,
+            ),
+
+            const SizedBox(height: AppConstants.spaceL),
+
+            // Bills Reminder Card
+            BillsReminderCard(
+              upcomingBills: billsList,
+              totalDue: billsData['totalDue'],
+            ),
+
+            const SizedBox(height: AppConstants.spaceL),
+
+            // Spending Insights
+            SpendingInsightsCard(
+              categories: spendingCategoryList,
+              totalSpending: totalSpending,
+            ),
+
+            const SizedBox(height: AppConstants.spaceL),
+
+            // Financial Goals
+            GoalsCard(goals: goalsList),
+
+            const SizedBox(height: AppConstants.spaceL),
+
+            // Financial Health Score
+            FinancialHealthCard(
+              healthScore: healthData['score'],
+              healthFactors: healthData['factors'],
+            ),
+
+            const SizedBox(height: AppConstants.spaceL),
+
             // Weekly Statistics
             SectionHeader(
               title: 'Weekly Statistics',
@@ -96,6 +234,11 @@ class HomeScreen extends StatelessWidget {
 
             const SizedBox(height: AppConstants.spaceL),
 
+            // Activity Feed
+            ActivityFeedCard(activities: activityList),
+
+            const SizedBox(height: AppConstants.spaceL),
+
             // Recent Transactions
             SectionHeader(
               title: 'Recent Transactions',
@@ -104,7 +247,8 @@ class HomeScreen extends StatelessWidget {
             ),
             TransactionList(transactions: transactions, maxItems: 5),
 
-            const SizedBox(height: AppConstants.spaceXL),
+            // Extra padding for floating nav bar
+            const SizedBox(height: 100),
           ],
         ),
       ),

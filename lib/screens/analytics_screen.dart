@@ -4,7 +4,8 @@ import '../config/constants.dart';
 import '../widgets/common/custom_app_bar.dart';
 import '../widgets/common/section_header.dart';
 import '../widgets/cards/profit_card.dart';
-import '../widgets/cards/metric_card.dart';
+import '../widgets/cards/enhanced_metric_card.dart';
+import '../widgets/charts/area_chart_widget.dart';
 import '../services/mock_data_service.dart';
 
 /// Analytics screen - Profit and metrics view
@@ -15,6 +16,7 @@ class AnalyticsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final user = MockDataService.getUserInfo();
     final profitSegments = MockDataService.getProfitBreakdown();
+    final trendData = MockDataService.getMetricTrendData();
     final totalProfit = profitSegments.fold<double>(
       0,
       (sum, segment) => sum + segment.value,
@@ -37,6 +39,55 @@ class AnalyticsScreen extends StatelessWidget {
 
             const SizedBox(height: AppConstants.spaceL),
 
+            // Revenue Trend Area Chart
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppConstants.spaceM,
+              ),
+              child: AreaChartWidget(
+                data: MockDataService.getRevenueTrend(),
+                title: 'Revenue Trend (30 Days)',
+                lineColor: AppColors.accentBlue,
+                gradientStartColor: AppColors.accentBlue,
+                height: 180,
+                xAxisLabels: [
+                  'W1',
+                  '',
+                  '',
+                  '',
+                  '',
+                  '',
+                  '',
+                  'W2',
+                  '',
+                  '',
+                  '',
+                  '',
+                  '',
+                  '',
+                  'W3',
+                  '',
+                  '',
+                  '',
+                  '',
+                  '',
+                  '',
+                  'W4',
+                  '',
+                  '',
+                  '',
+                  '',
+                  '',
+                  '',
+                  '',
+                  '',
+                  '',
+                ],
+              ),
+            ),
+
+            const SizedBox(height: AppConstants.spaceL),
+
             // Metrics Section
             SectionHeader(
               title: 'Key Metrics',
@@ -46,7 +97,7 @@ class AnalyticsScreen extends StatelessWidget {
 
             const SizedBox(height: AppConstants.spaceM),
 
-            // Metrics Grid
+            // Enhanced Metrics Grid
             Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: AppConstants.spaceM,
@@ -56,22 +107,32 @@ class AnalyticsScreen extends StatelessWidget {
                   Row(
                     children: [
                       Expanded(
-                        child: MetricCard(
+                        child: EnhancedMetricCard(
                           label: 'Profit Margin',
                           value: '60%',
                           subtitle: '+2.5%',
                           icon: Icons.trending_up,
                           color: AppColors.accentGreen,
+                          trendData: trendData['profitMargin'],
+                          progressValue: 60,
+                          comparisonText: 'vs Last Month',
+                          isPositive: true,
+                          onTap: () {},
                         ),
                       ),
                       const SizedBox(width: AppConstants.spaceM),
                       Expanded(
-                        child: MetricCard(
+                        child: EnhancedMetricCard(
                           label: 'Sales Growth',
                           value: '24%',
                           subtitle: '+1.2%',
                           icon: Icons.show_chart,
                           color: AppColors.accentYellow,
+                          trendData: trendData['salesGrowth'],
+                          progressValue: 24,
+                          comparisonText: 'vs Last Month',
+                          isPositive: true,
+                          onTap: () {},
                         ),
                       ),
                     ],
@@ -80,22 +141,32 @@ class AnalyticsScreen extends StatelessWidget {
                   Row(
                     children: [
                       Expanded(
-                        child: MetricCard(
+                        child: EnhancedMetricCard(
                           label: 'Earning Rates',
                           value: '16%',
                           subtitle: '-0.8%',
                           icon: Icons.account_balance_wallet,
-                          color: AppColors.accentPurple,
+                          color: AppColors.error,
+                          trendData: trendData['earningRates'],
+                          progressValue: 16,
+                          comparisonText: 'vs Last Month',
+                          isPositive: false,
+                          onTap: () {},
                         ),
                       ),
                       const SizedBox(width: AppConstants.spaceM),
                       Expanded(
-                        child: MetricCard(
+                        child: EnhancedMetricCard(
                           label: 'Total Revenue',
                           value: '\$125K',
                           subtitle: '+8.3%',
                           icon: Icons.attach_money,
                           color: AppColors.accentBlue,
+                          trendData: trendData['totalRevenue'],
+                          progressValue: 85,
+                          comparisonText: 'vs Last Month',
+                          isPositive: true,
+                          onTap: () {},
                         ),
                       ),
                     ],
@@ -115,67 +186,158 @@ class AnalyticsScreen extends StatelessWidget {
 
             const SizedBox(height: AppConstants.spaceM),
 
+            // Enhanced Sales List
             Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: AppConstants.spaceM,
               ),
-              child: Container(
-                padding: const EdgeInsets.all(AppConstants.spaceM),
-                decoration: BoxDecoration(
-                  color: AppColors.cardBackground,
-                  borderRadius: BorderRadius.circular(AppConstants.radiusM),
-                  border: Border.all(color: AppColors.borderColor, width: 1),
-                ),
-                child: Column(
-                  children: MockDataService.getRecentOrders().map((order) {
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: AppConstants.spaceS,
+              child: Column(
+                children: MockDataService.getRecentOrders().map((order) {
+                  final colors = [
+                    AppColors.accentGreen,
+                    AppColors.accentBlue,
+                    AppColors.accentPurple,
+                    AppColors.accentYellow,
+                    const Color(0xFFFF6B6B),
+                  ];
+                  final index = MockDataService.getRecentOrders().indexOf(
+                    order,
+                  );
+                  final color = colors[index % colors.length];
+
+                  return Container(
+                    margin: const EdgeInsets.only(bottom: AppConstants.spaceS),
+                    padding: const EdgeInsets.all(AppConstants.spaceM),
+                    decoration: BoxDecoration(
+                      color: AppColors.cardBackground,
+                      borderRadius: BorderRadius.circular(AppConstants.radiusM),
+                      border: Border.all(
+                        color: AppColors.borderColor.withValues(alpha: 0.5),
+                        width: 1,
                       ),
-                      child: Row(
-                        children: [
-                          CircleAvatar(
-                            radius: 20,
-                            backgroundColor: AppColors.accentGreen.withValues(
-                              alpha: 0.2,
+                    ),
+                    child: Row(
+                      children: [
+                        // Gradient Avatar
+                        Container(
+                          width: 48,
+                          height: 48,
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              colors: [color, color.withValues(alpha: 0.7)],
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
                             ),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Center(
                             child: Text(
                               order['avatar'] as String,
                               style: const TextStyle(
-                                color: AppColors.accentGreen,
+                                color: Colors.white,
                                 fontWeight: FontWeight.bold,
+                                fontSize: 16,
                               ),
                             ),
                           ),
-                          const SizedBox(width: AppConstants.spaceM),
-                          Expanded(
-                            child: Text(
-                              order['name'] as String,
-                              style: const TextStyle(
-                                color: AppColors.textPrimary,
-                                fontWeight: FontWeight.w600,
+                        ),
+                        const SizedBox(width: AppConstants.spaceM),
+
+                        // Name and Time
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                order['name'] as String,
+                                style: const TextStyle(
+                                  color: AppColors.textPrimary,
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 14,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Row(
+                                children: [
+                                  Icon(
+                                    Icons.access_time,
+                                    size: 12,
+                                    color: AppColors.textSecondary,
+                                  ),
+                                  const SizedBox(width: 4),
+                                  Text(
+                                    _getTimeAgo(order['date'] as DateTime),
+                                    style: const TextStyle(
+                                      color: AppColors.textSecondary,
+                                      fontSize: 11,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        // Amount and Status
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              '\$${order['amount']}',
+                              style: TextStyle(
+                                color: color,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 16,
                               ),
                             ),
-                          ),
-                          Text(
-                            '\$${order['amount']}',
-                            style: const TextStyle(
-                              color: AppColors.textPrimary,
-                              fontWeight: FontWeight.bold,
+                            const SizedBox(height: 4),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.accentGreen.withValues(
+                                  alpha: 0.15,
+                                ),
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                              child: const Text(
+                                'Completed',
+                                style: TextStyle(
+                                  color: AppColors.accentGreen,
+                                  fontSize: 9,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
                             ),
-                          ),
-                        ],
-                      ),
-                    );
-                  }).toList(),
-                ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  );
+                }).toList(),
               ),
             ),
 
-            const SizedBox(height: AppConstants.spaceXL),
+            // Extra padding for floating nav bar
+            const SizedBox(height: 100),
           ],
         ),
       ),
     );
+  }
+
+  String _getTimeAgo(DateTime date) {
+    final now = DateTime.now();
+    final difference = now.difference(date);
+
+    if (difference.inMinutes < 60) {
+      return '${difference.inMinutes}m ago';
+    } else if (difference.inHours < 24) {
+      return '${difference.inHours}h ago';
+    } else {
+      return '${difference.inDays}d ago';
+    }
   }
 }

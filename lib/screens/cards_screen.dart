@@ -115,7 +115,8 @@ class CardsScreen extends StatelessWidget {
 
             TransactionList(transactions: transactions, maxItems: 4),
 
-            const SizedBox(height: AppConstants.spaceXL),
+            // Extra padding for floating nav bar
+            const SizedBox(height: 100),
           ],
         ),
       ),
