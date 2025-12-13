@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import '../../config/theme/colors.dart';
 import '../../config/theme/typography.dart';
 import '../../config/constants.dart';
-import '../../providers/theme_provider.dart';
+// ThemeProvider no longer required (app is dark-only)
 
 /// Modern search bar widget for dashboard
 class DashboardSearchBar extends StatelessWidget {
@@ -22,22 +21,12 @@ class DashboardSearchBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = context.watch<ThemeProvider>().isDarkMode;
-    final textPrimary = isDark
-        ? AppColors.textPrimary
-        : AppColorsLight.textPrimary;
-    final textSecondary = isDark
-        ? AppColors.textSecondary
-        : AppColorsLight.textSecondary;
-    final cardBg = isDark
-        ? AppColors.cardBackground
-        : AppColorsLight.cardBackground;
-    final borderColor = isDark
-        ? AppColors.borderColor
-        : AppColorsLight.borderColor;
-    final accentGreen = isDark
-        ? AppColors.accentGreen
-        : AppColorsLight.accentGreen;
+    // App is dark-only
+    final textPrimary = AppColors.textPrimary;
+    final textSecondary = AppColors.textSecondary;
+    final cardBg = AppColors.cardBackground;
+    final borderColor = AppColors.borderColor;
+    final accentGreen = AppColors.accentGreen;
 
     return Container(
       margin: const EdgeInsets.symmetric(
@@ -50,9 +39,7 @@ class DashboardSearchBar extends StatelessWidget {
         border: Border.all(color: borderColor, width: 1.5),
         boxShadow: [
           BoxShadow(
-            color: isDark
-                ? Colors.black.withOpacity(0.2)
-                : Colors.black.withOpacity(0.05),
+            color: Colors.black.withOpacity(0.2),
             blurRadius: 10,
             offset: const Offset(0, 2),
           ),

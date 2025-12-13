@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import '../../config/theme/colors.dart';
 import '../../config/theme/typography.dart';
 import '../../config/constants.dart';
-import '../../providers/theme_provider.dart';
+// ThemeProvider no longer required (app is dark-only)
 
 /// Hero header welcome section integrated into screen
 class WelcomeHeroHeader extends StatelessWidget {
@@ -59,22 +58,12 @@ class WelcomeHeroHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = context.watch<ThemeProvider>().isDarkMode;
-    final textPrimary = isDark
-        ? AppColors.textPrimary
-        : AppColorsLight.textPrimary;
-    final textSecondary = isDark
-        ? AppColors.textSecondary
-        : AppColorsLight.textSecondary;
-    final accentYellow = isDark
-        ? AppColors.accentYellow
-        : AppColorsLight.accentYellow;
-    final accentGreen = isDark
-        ? AppColors.accentGreen
-        : AppColorsLight.accentGreen;
-    final backgroundColor = isDark
-        ? AppColors.primaryBackground
-        : AppColorsLight.primaryBackground;
+    // App is dark-only
+    final textPrimary = AppColors.textPrimary;
+    final textSecondary = AppColors.textSecondary;
+    final accentYellow = AppColors.accentYellow;
+    final accentGreen = AppColors.accentGreen;
+    final backgroundColor = AppColors.primaryBackground;
 
     return Container(
       width: double.infinity,
@@ -111,7 +100,7 @@ class WelcomeHeroHeader extends StatelessWidget {
                 child: Icon(
                   _getGreetingIcon(),
                   size: 24,
-                  color: isDark ? AppColors.primaryBackground : Colors.white,
+                  color: AppColors.primaryBackground,
                 ),
               ),
               const SizedBox(width: AppConstants.spaceM),
