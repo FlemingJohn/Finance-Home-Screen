@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import '../../config/theme/colors.dart';
 import '../../config/theme/typography.dart';
 import '../../config/constants.dart';
-import '../../providers/theme_provider.dart';
+// Removed ThemeProvider import, not needed for dark-only app
 import 'theme_toggle_button.dart';
 
 /// Enhanced custom app bar widget with professional styling
@@ -31,25 +30,13 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = context.watch<ThemeProvider>().isDarkMode;
-    final textPrimary = isDark
-        ? AppColors.textPrimary
-        : AppColorsLight.textPrimary;
-    final textSecondary = isDark
-        ? AppColors.textSecondary
-        : AppColorsLight.textSecondary;
-    final accentYellow = isDark
-        ? AppColors.accentYellow
-        : AppColorsLight.accentYellow;
-    final accentGreen = isDark
-        ? AppColors.accentGreen
-        : AppColorsLight.accentGreen;
-    final primaryBg = isDark
-        ? AppColors.primaryBackground
-        : AppColorsLight.primaryBackground;
-    final cardBg = isDark
-        ? AppColors.cardBackground
-        : AppColorsLight.cardBackground;
+    // App is dark-only — use `AppColors` directly
+    final textPrimary = AppColors.textPrimary;
+    final textSecondary = AppColors.textSecondary;
+    final accentYellow = AppColors.accentYellow;
+    final accentGreen = AppColors.accentGreen;
+    final primaryBg = AppColors.primaryBackground;
+    final cardBg = AppColors.cardBackground;
 
     return AppBar(
       backgroundColor: Colors.transparent,
@@ -107,12 +94,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                 decoration: BoxDecoration(
                   color: cardBg.withOpacity(0.5),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: isDark
-                        ? AppColors.borderColor
-                        : AppColorsLight.borderColor,
-                    width: 1,
-                  ),
+                  border: Border.all(color: AppColors.borderColor, width: 1),
                 ),
                 child: IconButton(
                   onPressed: onSearchTap ?? () {},
@@ -129,12 +111,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                 decoration: BoxDecoration(
                   color: cardBg.withOpacity(0.5),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: isDark
-                        ? AppColors.borderColor
-                        : AppColorsLight.borderColor,
-                    width: 1,
-                  ),
+                    border: Border.all(color: AppColors.borderColor, width: 1),
                 ),
                 child: Stack(
                   children: [
@@ -152,9 +129,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                         width: 8,
                         height: 8,
                         decoration: BoxDecoration(
-                          color: isDark
-                              ? AppColors.error
-                              : AppColorsLight.error,
+                          color: AppColors.error,
                           shape: BoxShape.circle,
                           border: Border.all(color: primaryBg, width: 1.5),
                         ),
@@ -164,21 +139,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                 ),
               ),
 
-            // Theme Toggle Button
-            Container(
-              margin: const EdgeInsets.only(right: 8),
-              decoration: BoxDecoration(
-                color: cardBg.withOpacity(0.5),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: isDark
-                      ? AppColors.borderColor
-                      : AppColorsLight.borderColor,
-                  width: 1,
-                ),
-              ),
-              child: const ThemeToggleButton(),
-            ),
+            // Theme toggle removed — app is dark-only
 
             // Profile Avatar with Status
             if (userInitials != null)

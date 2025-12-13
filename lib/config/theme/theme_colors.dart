@@ -1,102 +1,72 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'colors.dart';
-import '../../providers/theme_provider.dart';
 
 /// Helper class to get theme-aware colors
 class ThemeColors {
-  /// Get current theme colors based on theme mode
-  static AppColorsProvider of(BuildContext context) {
-    final isDark = context.watch<ThemeProvider>().isDarkMode;
-    return AppColorsProvider(isDark);
-  }
+    /// App is dark-only. Helper kept for backward compatibility.
+    static AppColorsProvider of(BuildContext context) {
+        return AppColorsProvider();
+    }
 }
 
 /// Provider for theme-aware colors
 class AppColorsProvider {
-  final bool isDarkMode;
+    AppColorsProvider();
 
-  AppColorsProvider(this.isDarkMode);
+    Color get primaryBackground => AppColors.primaryBackground;
 
-  Color get primaryBackground => isDarkMode
-      ? AppColors.primaryBackground
-      : AppColorsLight.primaryBackground;
+    Color get cardBackground => AppColors.cardBackground;
 
-  Color get cardBackground =>
-      isDarkMode ? AppColors.cardBackground : AppColorsLight.cardBackground;
+    Color get surfaceBackground => AppColors.surfaceBackground;
 
-  Color get surfaceBackground => isDarkMode
-      ? AppColors.surfaceBackground
-      : AppColorsLight.surfaceBackground;
+    Color get accentYellow => AppColors.accentYellow;
 
-  Color get accentYellow =>
-      isDarkMode ? AppColors.accentYellow : AppColorsLight.accentYellow;
+    Color get accentGreen => AppColors.accentGreen;
 
-  Color get accentGreen =>
-      isDarkMode ? AppColors.accentGreen : AppColorsLight.accentGreen;
+    Color get accentPurple => AppColors.accentPurple;
 
-  Color get accentPurple =>
-      isDarkMode ? AppColors.accentPurple : AppColorsLight.accentPurple;
+    Color get accentBlue => AppColors.accentBlue;
 
-  Color get accentBlue =>
-      isDarkMode ? AppColors.accentBlue : AppColorsLight.accentBlue;
+    Color get accentPink => AppColors.accentPink;
 
-  Color get accentPink =>
-      isDarkMode ? AppColors.accentPink : AppColorsLight.accentPink;
+    Color get textPrimary => AppColors.textPrimary;
 
-  Color get textPrimary =>
-      isDarkMode ? AppColors.textPrimary : AppColorsLight.textPrimary;
+    Color get textSecondary => AppColors.textSecondary;
 
-  Color get textSecondary =>
-      isDarkMode ? AppColors.textSecondary : AppColorsLight.textSecondary;
+    Color get textTertiary => AppColors.textTertiary;
 
-  Color get textTertiary =>
-      isDarkMode ? AppColors.textTertiary : AppColorsLight.textTertiary;
+    Color get success => AppColors.success;
 
-  Color get success => isDarkMode ? AppColors.success : AppColorsLight.success;
+    Color get error => AppColors.error;
 
-  Color get error => isDarkMode ? AppColors.error : AppColorsLight.error;
+    Color get warning => AppColors.warning;
 
-  Color get warning => isDarkMode ? AppColors.warning : AppColorsLight.warning;
+    Color get info => AppColors.info;
 
-  Color get info => isDarkMode ? AppColors.info : AppColorsLight.info;
+    Color get borderColor => AppColors.borderColor;
 
-  Color get borderColor =>
-      isDarkMode ? AppColors.borderColor : AppColorsLight.borderColor;
+    Color get borderColorLight => AppColors.borderColorLight;
 
-  Color get borderColorLight =>
-      isDarkMode ? AppColors.borderColorLight : AppColorsLight.borderColorLight;
+    List<Color> get chartColors => AppColors.chartColors;
 
-  List<Color> get chartColors =>
-      isDarkMode ? AppColors.chartColors : AppColorsLight.chartColors;
+    LinearGradient get cardGradient => AppColors.cardGradient;
 
-  LinearGradient get cardGradient =>
-      isDarkMode ? AppColors.cardGradient : AppColorsLight.cardGradient;
+    LinearGradient get accentGradient => AppColors.accentGradient;
 
-  LinearGradient get accentGradient =>
-      isDarkMode ? AppColors.accentGradient : AppColorsLight.accentGradient;
+    LinearGradient get purpleGradient => AppColors.purpleGradient;
 
-  LinearGradient get purpleGradient =>
-      isDarkMode ? AppColors.purpleGradient : AppColorsLight.purpleGradient;
+    LinearGradient get offerGradient1 => AppColors.offerGradient1;
 
-  LinearGradient get offerGradient1 =>
-      isDarkMode ? AppColors.offerGradient1 : AppColorsLight.offerGradient1;
+    LinearGradient get offerGradient2 => AppColors.offerGradient2;
 
-  LinearGradient get offerGradient2 =>
-      isDarkMode ? AppColors.offerGradient2 : AppColorsLight.offerGradient2;
+    LinearGradient get offerGradient3 => AppColors.offerGradient3;
 
-  LinearGradient get offerGradient3 =>
-      isDarkMode ? AppColors.offerGradient3 : AppColorsLight.offerGradient3;
+    LinearGradient get cardGradient1 => AppColors.cardGradient1;
 
-  LinearGradient get cardGradient1 =>
-      isDarkMode ? AppColors.cardGradient1 : AppColorsLight.cardGradient1;
+    LinearGradient get cardGradient2 => AppColors.cardGradient2;
 
-  LinearGradient get cardGradient2 =>
-      isDarkMode ? AppColors.cardGradient2 : AppColorsLight.cardGradient2;
+    LinearGradient get cardGradient3 => AppColors.cardGradient3;
 
-  LinearGradient get cardGradient3 =>
-      isDarkMode ? AppColors.cardGradient3 : AppColorsLight.cardGradient3;
-
-  LinearGradient get cardGradient4 =>
-      isDarkMode ? AppColors.cardGradient4 : AppColorsLight.cardGradient4;
+    LinearGradient get cardGradient4 => AppColors.cardGradient4;
 }
